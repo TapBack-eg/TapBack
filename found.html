@@ -2,10 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link rel="icon" href="icon.png">
 <meta property="og:title" content="TapBack — Tap it. Get it back.">
 <meta property="og:description" content="Smart tags that bring lost keys, IDs and bags home. One tap, no app, no phone numbers shown.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="icon.png">
 <title>TapBack — You found something</title>
 <meta name="claude:search" content="A mobile prototype of an NFC lost-item return page. A finder who taps a tag sees the owner's message and can privately message them, pick a drop point or share a location, and chat with a return assistant. An owner dashboard tab lets the owner edit the message and settings. Navy and mint mobile app mock-up.">
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
@@ -194,6 +194,66 @@ const kb=[
 function answer(q){add('me',q);const m=kb.find(([r])=>r.test(q));bot(m?m[1]:'Good question! The quickest options are "Message the owner" or dropping it at Building D. Anything else I can help with?')}
 $('#chips').onclick=e=>{if(e.target.tagName==='BUTTON')answer(e.target.textContent)};
 $('#ask').onsubmit=e=>{e.preventDefault();const q=$('#q').value.trim();if(q){answer(q);$('#q').value=''}};
+
+// ---- Real tag mode: owner details are carried in the link after #t= (never sent to any server) ----
+(function(){
+  const m = location.hash.match(/^#t=([A-Za-z0-9_-]+)/);
+  if(!m) return;
+  let d;
+  try{
+    let b = m[1].replace(/-/g,'+').replace(/_/g,'/'); while(b.length%4) b+='=';
+    const bytes = Uint8Array.from(atob(b), c=>c.charCodeAt(0));
+    d = JSON.parse(new TextDecoder().decode(bytes));
+  }catch(e){ return; }
+  const name = String(d.n||'the owner').slice(0,40);
+  const item = String(d.i||'item').slice(0,30);
+  const emo  = {keys:'🔑','ID card':'🪪',bag:'🎒',wallet:'👛',laptop:'💻',item:'📦'}[item]||'📦';
+  const msgTxt = String(d.m||'').slice(0,200);
+  const type = d.c; const val = String(d.v||'').trim();
+  document.title = 'TapBack — You found ' + name + "'s " + item;
+  // hide demo-only parts
+  const tabs = document.querySelector('.tabs'); if(tabs) tabs.style.display='none';
+  const pill = document.querySelector('#finder .pill'); if(pill) pill.innerHTML = '<i></i>Registered TapBack tag';
+  document.getElementById('fTitle').textContent = 'You found ' + name + "'s " + item + ' ' + emo;
+  const fm = document.getElementById('fMsg');
+  if(msgTxt){ fm.textContent = '"' + msgTxt + '"'; } else { fm.style.display='none'; }
+  if(d.r){ const r=document.createElement('div'); r.className='msg'; r.style.borderLeftColor='var(--mint)'; r.textContent='🎁 ' + name + ' is offering a thank-you reward for returning it.'; fm.after(r); }
+  const lead = document.querySelector('#finder .lead'); if(lead) lead.textContent = 'Thank you for tapping! Choose an option below to let ' + name + ' know you found it.';
+  const priv = document.querySelector('.privacy span:last-child');
+  if(priv) priv.textContent = "This page never shows the owner's phone number or address. Use the buttons above and TapBack opens a message to " + name + " for you.";
+  const foot = document.querySelector('#finder .foot'); if(foot) foot.innerHTML = '<a href="index.html" style="color:var(--navy);font-weight:700">Get your own TapBack tag →</a><br>TapBack · Tap it. Get it back.';
+
+  function contactUrl(text){
+    const t = encodeURIComponent(text);
+    if(type==='wa'){ let n=val.replace(/[^0-9]/g,''); if(n.startsWith('0')) n='20'+n.slice(1); return 'https://wa.me/'+n+'?text='+t; }
+    if(type==='ig'){ return 'https://ig.me/m/'+val.replace(/^@/,''); }
+    if(type==='em'){ return 'mailto:'+val+'?subject='+encodeURIComponent('I found your '+item+' (TapBack)')+'&body='+t; }
+    return null;
+  }
+  function go(text){
+    const u = contactUrl(text);
+    if(!u){ toast('The owner did not add a contact method. Please use the Building D drop point.'); return; }
+    if(type==='ig'){ try{ navigator.clipboard.writeText(text); toast('Message copied — paste it in the Instagram chat.'); }catch(e){} }
+    window.location.href = u;
+  }
+  const label = {wa:'WhatsApp',ig:'Instagram',em:'email'}[type]||'message';
+  const b1 = document.querySelector('.btn.b1 small'); if(b1) b1.textContent = 'Opens ' + label + ' — the number is never shown here';
+  window.openSheet = function(k){
+    if(k==='msg') return go('Hi ' + name + '! I found your ' + item + ' (tapped your TapBack tag). Where can I return it?');
+    const s=document.getElementById('sheet');
+    s.innerHTML = '<h3>TapBack drop point</h3><p class="lead">NGU Lost &amp; Found desk — Building D, ground floor. Sun–Thu, 9:00–17:00.</p><button class="btn b2 save" id="dr"><span class="ico">✓</span><span>I\'ll drop it there and tell ' + name.replace(/[<>&"]/g,'') + '</span></button>';
+    document.getElementById('modal').classList.add('show');
+    document.getElementById('dr').onclick=()=>{ document.getElementById('modal').classList.remove('show'); go('Hi ' + name + '! I found your ' + item + ' and I\'m leaving it at the NGU Lost & Found desk in Building D.'); };
+  };
+  window.where = function(){
+    const s=document.getElementById('sheet');
+    s.innerHTML = '<h3>Where is the item?</h3><p class="lead">We\'ll put it in a message to the owner.</p><input class="f" id="sp" style="margin-top:12px" placeholder="e.g. Library, 2nd floor, front desk"><button class="btn b1 save" id="ss"><span class="ico">📍</span><span>Send location</span></button>';
+    document.getElementById('modal').classList.add('show');
+    document.getElementById('ss').onclick=()=>{ const spot=document.getElementById('sp').value.trim(); if(!spot) return; document.getElementById('modal').classList.remove('show'); go('Hi ' + name + '! I found your ' + item + '. It\'s here: ' + spot); };
+  };
+  try{ kb[1][1] = "This page never shows the owner's number. When you tap \"Message the owner\" it opens " + label + " so you can reach them directly."; }catch(e){}
+})();
+
 </script>
 </body>
 </html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="icon.png">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Activate your TapBack tag</title>
+<meta name="claude:search" content="Activation page where a TapBack tag owner types their first name, item, message and contact method and gets a personal link and QR code to write onto their NFC tag, with a one-tap write button on Android. Plum, peach and cream form.">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--plum:#3E2240;--peach:#FF9F7A;--cream:#FDF1EC;--blush:#FBDCD0;--ink:#2E1A2E;--mute:#6E5A6C;--terra:#C8503A;--paper:#FFFBF9}
+*{box-sizing:border-box;min-width:0;margin:0;padding:0}
+body{font:16px/1.55 'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+h1,h2,h3{font-family:Lora,Georgia,serif;color:var(--plum);line-height:1.1}
+header{background:var(--plum);color:#fff;padding:22px 20px 70px}
+.top{max-width:620px;margin:0 auto;display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:10px;color:#fff;text-decoration:none;font:700 22px Lora}
+.logo .mark{width:44px;height:31px}
+.logo b{color:var(--peach)}
+.top a.back{color:#EBDDEA;font-size:14px}
+.hero{max-width:620px;margin:26px auto 0}
+.hero h1{color:#fff;font-size:clamp(30px,6vw,42px)}
+.hero p{color:#EBDDEA;margin-top:8px}
+main{max-width:620px;margin:-46px auto 40px;padding:0 16px}
+.card{background:#fff;border-radius:24px;padding:24px;box-shadow:0 14px 36px rgba(62,34,64,.12);margin-bottom:18px}
+.step{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--peach);color:var(--plum);font:700 15px Lora;margin-right:8px}
+h2{font-size:22px;display:flex;align-items:center;margin-bottom:14px}
+label{display:grid;gap:6px;font-weight:700;font-size:14px;margin-top:14px}
+input,select,textarea{font:16px 'DM Sans';padding:12px 14px;border:1.5px solid #EADCE6;border-radius:12px;background:var(--paper);color:var(--ink);width:100%}
+textarea{min-height:80px;resize:vertical}
+input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-visible,a:focus-visible{outline:3px solid var(--peach);outline-offset:2px}
+.hint{font-weight:400;color:var(--mute);font-size:13px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:6px}
+.items button{border:1.5px solid #EADCE6;background:#fff;border-radius:14px;padding:10px 4px;font:600 13px 'DM Sans';cursor:pointer;color:var(--ink);min-height:62px}
+.items button span{display:block;font-size:22px}
+.items button.on{border-color:var(--peach);background:var(--cream)}
+.chk{display:flex;gap:10px;align-items:center;font-weight:500;margin-top:14px}
+.chk input{width:20px;height:20px}
+.btn{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;border:0;border-radius:999px;padding:14px 20px;font:700 16px 'DM Sans';cursor:pointer;min-height:50px;text-decoration:none;margin-top:12px}
+.peach{background:var(--peach);color:var(--plum)}
+.plum{background:var(--plum);color:#fff}
+.line{background:#fff;color:var(--plum);border:2px solid var(--plum)}
+#result{display:none}
+.linkbox{background:var(--cream);border-radius:12px;padding:12px;font-size:13px;word-break:break-all;margin-top:6px}
+#qr{display:flex;justify-content:center;margin:16px 0 4px}
+#qr img,#qr canvas{border:10px solid #fff;border-radius:8px}
+.status{margin-top:10px;font-weight:600;font-size:14px;min-height:20px}
+.how{background:var(--cream);border-radius:16px;padding:14px 16px;margin-top:14px;font-size:14px}
+.how b{color:var(--plum)}
+.how ol{margin:6px 0 0 18px;display:grid;gap:4px}
+.warn{color:var(--terra);font-size:13px;margin-top:6px}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 0 30px}
+@media (max-width:480px){.row{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><a class="logo" href="index.html"><svg class="mark" viewBox="0 0 170 120" xmlns="http://www.w3.org/2000/svg"><path d="M40 10 H152 Q164 10 164 22 V98 Q164 110 152 110 H40 L8 74 Q4 60 8 46 Z" fill="#FF9F7A"/><circle cx="34" cy="60" r="9" fill="#3E2240"/><path d="M126 82 C150 52 128 26 100 32 C82 36 72 50 74 66" fill="none" stroke="#3E2240" stroke-width="13" stroke-linecap="round"/><path d="M58 56 L74 74 L90 56" fill="none" stroke="#3E2240" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tap<b>Back</b></span></a><a class="back" href="index.html">← Website</a></div>
+  <div class="hero"><h1>Activate your tag</h1><p>Tell finders who to return your item to. It takes one minute, and your number is never shown on the page.</p></div>
+</header>
+<main>
+<form class="card" id="f" novalidate>
+  <h2><span class="step">1</span>Your details</h2>
+  <label>Your first name <span class="hint">Finders will see this</span><input id="n" maxlength="30" required autocomplete="given-name" placeholder="e.g. Nour"></label>
+  <label>What is this tag on?</label>
+  <div class="items" id="items">
+    <button type="button" data-i="keys" class="on"><span>🔑</span>Keys</button>
+    <button type="button" data-i="ID card"><span>🪪</span>Student ID</button>
+    <button type="button" data-i="bag"><span>🎒</span>Bag</button>
+    <button type="button" data-i="wallet"><span>👛</span>Wallet</button>
+    <button type="button" data-i="laptop"><span>💻</span>Laptop</button>
+    <button type="button" data-i="item"><span>📦</span>Other</button>
+  </div>
+  <label>Message to the finder <span class="hint">Optional, up to 120 characters</span><textarea id="m" maxlength="120" placeholder="e.g. I'm usually around Building D or the main cafeteria. Thank you so much!"></textarea></label>
+  <label>How should finders contact you?<select id="c"><option value="wa">WhatsApp</option><option value="ig">Instagram</option><option value="em">Email</option></select></label>
+  <label id="vlabel">Your WhatsApp number <span class="hint" id="vhint">It is never displayed on the finder's page</span><input id="v" required inputmode="tel" placeholder="01x xxxx xxxx"></label>
+  <label class="chk"><input type="checkbox" id="r"> I'll give a small thank-you reward</label>
+  <button class="btn peach" type="submit">Create my tag link</button>
+  <div class="warn" id="err" role="alert"></div>
+</form>
+
+<section class="card" id="result" aria-live="polite">
+  <h2><span class="step">2</span>Put it on your sticker</h2>
+  <p>This is your personal TapBack link. Whoever taps your sticker will see your details.</p>
+  <div class="linkbox" id="link"></div>
+  <button class="btn plum" type="button" id="write">📲 Write it to my sticker now</button>
+  <div class="status" id="status"></div>
+  <div class="how" id="howAndroid"><b>Android (Chrome):</b> press the button above, then hold the sticker flat against the back of your phone, near the camera, until it says "Done".</div>
+  <div class="how"><b>iPhone, or if the button doesn't work:</b>
+    <ol><li>Install the free app <b>NFC Tools</b> (by wakdev) from the App Store or Google Play.</li>
+    <li>Tap <b>Copy link</b> below.</li>
+    <li>In NFC Tools: <b>Write</b> → <b>Add a record</b> → <b>URL / URI</b> → paste → <b>OK</b>.</li>
+    <li>Tap <b>Write</b>, then hold the top of your iPhone on the sticker until it confirms.</li></ol></div>
+  <button class="btn line" type="button" id="copy">Copy link</button>
+  <a class="btn line" id="preview" target="_blank" rel="noopener">👀 Preview what a finder sees</a>
+  <h2 style="margin-top:22px"><span class="step">3</span>Backup QR code</h2>
+  <p class="hint" style="font-size:14px">Print this small and stick it on the back of your tag, for phones without NFC.</p>
+  <div id="qr"></div>
+  <button class="btn line" type="button" id="again">Make another tag</button>
+</section>
+<footer>TapBack · Tap it. Get it back. · Your details live only inside your tag's link — TapBack doesn't store them.</footer>
+</main>
+<script>
+{
+const BASE = 'https://tapback-eg.github.io/TapBack/found.html';
+const $ = s => document.querySelector(s);
+let item = 'keys', link = '';
+$('#items').addEventListener('click', e => {
+  const b = e.target.closest('button'); if(!b) return;
+  document.querySelectorAll('#items button').forEach(x => x.classList.toggle('on', x === b)); item = b.dataset.i;
+});
+const H = {wa:['Your WhatsApp number','01x xxxx xxxx','tel'], ig:['Your Instagram username','@yourname','text'], em:['Your email','you@example.com','email']};
+$('#c').addEventListener('change', () => {
+  const h = H[$('#c').value]; $('#vlabel').firstChild.textContent = h[0] + ' ';
+  $('#v').placeholder = h[1]; $('#v').inputMode = h[2]; $('#v').value = '';
+});
+function enc(o){
+  const bytes = new TextEncoder().encode(JSON.stringify(o));
+  let s = ''; bytes.forEach(b => s += String.fromCharCode(b));
+  return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+}
+$('#f').addEventListener('submit', e => {
+  e.preventDefault(); $('#err').textContent = '';
+  const n = $('#n').value.trim(), v = $('#v').value.trim(), c = $('#c').value;
+  if(!n){ $('#err').textContent = 'Please add your first name.'; $('#n').focus(); return; }
+  if(!v){ $('#err').textContent = 'Please add how finders can contact you.'; $('#v').focus(); return; }
+  if(c==='wa' && v.replace(/[^0-9]/g,'').length < 10){ $('#err').textContent = 'That WhatsApp number looks too short.'; return; }
+  if(c==='em' && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){ $('#err').textContent = 'That email doesn\'t look right.'; return; }
+  const o = {n, i:item, c, v}; const m = $('#m').value.trim(); if(m) o.m = m; if($('#r').checked) o.r = 1;
+  link = BASE + '#t=' + enc(o);
+  const size = new TextEncoder().encode(link).length;
+  if(size > 480){ $('#err').textContent = 'Your message is a bit long for the sticker. Please shorten it.'; return; }
+  $('#link').textContent = link; $('#preview').href = link;
+  $('#qr').innerHTML = ''; try{ new QRCode($('#qr'), {text: link, width: 180, height: 180, colorDark: '#2E1A2E', colorLight: '#ffffff'}); }catch(err){ $('#qr').textContent = 'QR code unavailable offline.'; }
+  $('#status').textContent = '';
+  $('#result').style.display = 'block'; $('#result').scrollIntoView({behavior:'smooth', block:'start'});
+});
+if(!('NDEFReader' in window)){ $('#write').style.display = 'none'; $('#howAndroid').style.display = 'none'; }
+$('#write').addEventListener('click', async () => {
+  try{
+    $('#status').textContent = 'Hold your sticker against the back of your phone now…';
+    const w = new NDEFReader(); await w.write({records: [{recordType: 'url', data: link}]});
+    $('#status').textContent = '✓ Done! Your sticker is ready. Test it on a friend\'s phone.';
+  }catch(err){ $('#status').textContent = 'That didn\'t work (' + err.name + '). Make sure NFC is on in Settings, then try again, or use NFC Tools below.'; }
+});
+$('#copy').addEventListener('click', async () => {
+  try{ await navigator.clipboard.writeText(link); $('#copy').textContent = 'Copied ✓'; }
+  catch(err){ $('#copy').textContent = 'Press and hold the link above to copy it'; }
+});
+$('#again').addEventListener('click', () => { $('#f').reset(); $('#result').style.display='none'; window.scrollTo(0,0); });
+}
+</script>
+</body>
+</html>
