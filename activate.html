@@ -7,6 +7,7 @@
 <title>Activate your TapBack tag</title>
 <meta name="claude:search" content="Activation page where a TapBack tag owner types their first name, item, message and contact method and gets a personal link and QR code to write onto their NFC tag, with a one-tap write button on Android. Plum, peach and cream form.">
 <link href="https://fonts.googleapis.com/css2?family=Lora:wght@600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<script src="config.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <style>
 :root{--plum:#3E2240;--peach:#FF9F7A;--cream:#FDF1EC;--blush:#FBDCD0;--ink:#2E1A2E;--mute:#6E5A6C;--terra:#C8503A;--paper:#FFFBF9}
@@ -151,5 +152,53 @@ $('#send').addEventListener('click', async () => {
 $('#again').addEventListener('click', () => { $('#f').reset(); $('#result').style.display='none'; window.scrollTo(0,0); });
 }
 </script>
+<script>
+{
+  const m = location.hash.match(/^#code=([A-Za-z0-9]{6,10})/);
+  if(m){
+    const code = m[1].toUpperCase(), db = window.TAPBACK_DB || {}, $ = s => document.querySelector(s);
+    document.title = 'Activate your TapBack tag';
+    $('.hero h1').textContent = 'Activate your new tag';
+    $('.hero p').textContent = 'Tag ' + code + ' — enter your details once. From now on, anyone who taps this tag can return your item to you.';
+    $('#f h2').lastChild.textContent = 'Your details';
+    $('#f button[type=submit]').textContent = 'Activate my tag';
+    const ft = document.querySelector('footer'); if(ft) ft.textContent = 'TapBack · Tap it. Get it back. · Your details are only shown to someone who taps your tag.';
+    const done = document.createElement('section'); done.className='card'; done.id='done'; done.style.display='none';
+    done.innerHTML = '<h2><span class="step">✓</span>Your tag is active!</h2><p>That\'s it. If you ever lose this item, whoever finds it just taps the tag and can message you straight away.</p><div class="how"><b>Try it now:</b> lock and wake any phone, then hold it to your tag.</div><a class="btn line" id="dprev" target="_blank" rel="noopener">👀 See what a finder will see</a><a class="btn peach" href="index.html">Back to TapBack</a>';
+    $('#f').after(done);
+    const form = $('#f');
+    form.addEventListener('submit', async e => {
+      e.preventDefault(); e.stopImmediatePropagation();
+      $('#err').textContent = '';
+      const n = $('#n').value.trim(), v = $('#v').value.trim(), c = $('#c').value, msgv = $('#m').value.trim();
+      const item = (document.querySelector('#items button.on')||{}).dataset?.i || 'keys';
+      if(!n){ $('#err').textContent = 'Please add your first name.'; return; }
+      if(!v){ $('#err').textContent = 'Please add how finders can contact you.'; return; }
+      if(c==='wa' && v.replace(/[^0-9]/g,'').length < 10){ $('#err').textContent = 'That WhatsApp number looks too short.'; return; }
+      if(!db.url || db.url.startsWith('PASTE')){ $('#err').textContent = 'TapBack is still being set up. Please try again soon.'; return; }
+      const btn = $('#f button[type=submit]'); btn.disabled = true; btn.textContent = 'Activating…';
+      try{
+        const r = await fetch(db.url.replace(/\/$/,'') + '/rest/v1/rpc/claim_tag', {
+          method:'POST', headers:{'apikey':db.key,'Authorization':'Bearer '+db.key,'Content-Type':'application/json'},
+          body: JSON.stringify({p_code:code, p_name:n, p_item:item, p_message:msgv, p_contact_type:c, p_contact:v, p_reward: $('#r').checked})
+        });
+        const res = await r.json();
+        if(res === 'ok'){
+          const o = {n, i:item, c, v}; if(msgv) o.m = msgv; if($('#r').checked) o.r = 1;
+          const bytes = new TextEncoder().encode(JSON.stringify(o)); let s=''; bytes.forEach(b => s += String.fromCharCode(b));
+          $('#dprev').href = 'found.html#t=' + btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
+          form.style.display = 'none'; done.style.display = 'block'; window.scrollTo(0,0);
+        } else if(res === 'taken'){
+          $('#err').textContent = 'This tag is already registered. If it\'s yours and you want to change your details, message TapBack.';
+        } else {
+          $('#err').textContent = 'Something went wrong. Please try again.';
+        }
+      }catch(err){ $('#err').textContent = 'We couldn\'t reach TapBack. Check your internet and try again.'; }
+      btn.disabled = false; btn.textContent = 'Activate my tag';
+    }, true);
+  }
+}
+</script>
+
 </body>
 </html>
