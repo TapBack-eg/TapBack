@@ -51,7 +51,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible,button:focus-vis
 .how{background:var(--cream);border-radius:16px;padding:14px 16px;margin-top:14px;font-size:14px}
 .how b{color:var(--plum)}
 .how ol{margin:6px 0 0 18px;display:grid;gap:4px}
-.warn{color:var(--terra);font-size:13px;margin-top:6px}
+.warn{color:var(--plum);font-size:15px;margin-top:12px;background:var(--cream);border-radius:16px;padding:14px 16px;line-height:1.5}.warn:empty{display:none}.warn a{color:var(--terra);font-weight:700}
 footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 0 30px}
 @media (max-width:480px){.row{grid-template-columns:1fr}}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
@@ -191,7 +191,7 @@ $('#again').addEventListener('click', () => { $('#f').reset(); $('#result').styl
         if(!auto) args.p_code = code;
         else {
           const o = ($('#ord').value || '').toUpperCase().replace(/\s/g, '');
-          if(!/^TB-?[A-Z0-9]{6}$/.test(o)){ $('#err').textContent = 'Please add your order number (it starts with TB-).'; btn.disabled = false; btn.textContent = 'Register'; return; }
+          if(!/^TB-?[A-Z0-9]{6}$/.test(o)){ $('#err').innerHTML = '🧾 <b>Pop in your order number first.</b> It looks like TB-7K2QFA. No order yet? You can <a href=\"index.html#order\">order your tag here</a>, it takes a minute.'; $('#ord').focus(); btn.disabled = false; btn.textContent = 'Register'; return; }
           args.p_order = o.startsWith('TB-') ? o : 'TB-' + o.slice(2);
         }
         const r = await fetch(db.url.replace(/\/$/,'') + '/rest/v1/rpc/' + (auto ? 'claim_next_tag' : 'claim_tag'), {
@@ -202,11 +202,11 @@ $('#again').addEventListener('click', () => { $('#f').reset(); $('#result').styl
         let res = await r.json();
         if(auto){
           const row = Array.isArray(res) ? res[0] : null;
-          const msgs = {no_order:'We couldn\'t find that order number. Check it and try again.',
-            unpaid:'This order isn\'t paid yet. Pay at our Building D booth or on Instagram @tapback.eg, then come back and register.',
-            used_up:'All the tags on this order are already registered. Order more on our website.',
-            none_left:'All our tags are taken right now. Message us on Instagram @tapback.eg and we\'ll save you one.'};
-          if(!row || row.status !== 'ok'){ $('#err').textContent = msgs[row && row.status] || 'Something went wrong. Please try again.'; btn.disabled = false; btn.textContent = 'Register'; return; }
+          const msgs = {no_order:'🔎 <b>Hmm, we can\'t find that order.</b> Check the letters (it looks like TB-7K2QFA), or """+ORD+""".',
+            unpaid:'⏳ <b>Almost there!</b> Your order is saved and we\'re just waiting for your payment. Pay at our Building D booth or message <b>@tapback.eg</b> on Instagram, then come back here.',
+            used_up:'🎉 <b>Every tag on this order is already registered!</b> Want another one? """+ORD.replace("order your tag here","Order more here")+"""',
+            none_left:'🔥 <b>We\'re sold out right now!</b> Message <b>@tapback.eg</b> on Instagram and we\'ll save you one from the next batch.'};
+          if(!row || row.status !== 'ok'){ $('#err').innerHTML = msgs[row && row.status] || '🔁 That didn\'t go through. Give it another try.'; btn.disabled = false; btn.textContent = 'Register'; return; }
           const no = String(row.tag_num).padStart(2, '0');
           done.querySelector('h2').innerHTML = '<span class="step">✓</span>You\'re registered!';
           done.querySelector('p').innerHTML = 'Your tag number is <b style="font:700 44px Lora;color:var(--plum);display:block;margin:6px 0">' + no + '</b>Collect tag <b>' + no + '</b> from the TapBack team. It already has your details, so it works the moment you get it.';
