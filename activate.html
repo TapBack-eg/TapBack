@@ -200,5 +200,40 @@ $('#again').addEventListener('click', () => { $('#f').reset(); $('#result').styl
 }
 </script>
 
+<script>
+{
+  // No tag code in the link: ask for the code printed with the tag, then open that tag's activation form.
+  if(!/^#code=/.test(location.hash)){
+    const $ = s => document.querySelector(s), db = window.TAPBACK_DB || {};
+    document.querySelectorAll('main > *').forEach(el => el.style.display = 'none');
+    $('.hero h1').textContent = 'Activate your tag';
+    $('.hero p').textContent = 'Type the code that came with your TapBack tag. Then add your details once, and your tag is ready.';
+    const box = document.createElement('form'); box.className = 'card'; box.id = 'codebox'; box.noValidate = true;
+    box.innerHTML = '<h2><span class="step">1</span>Your tag code</h2>'
+      + '<label>Tag code <span class="hint">7 letters and numbers, e.g. BGA958K. You\'ll find it on your tag card or packaging.</span>'
+      + '<input id="tc" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. BGA958K" style="text-transform:uppercase;letter-spacing:3px;font-weight:700"></label>'
+      + '<button class="btn peach" type="submit">Continue</button><p id="tcerr" role="alert" style="color:var(--terra);font-weight:600;margin:10px 0 0"></p>'
+      + '<div class="how"><b>Got your tag in hand?</b> You can also just tap it with your phone. It opens this form with the code already filled in.</div>';
+    $('main').prepend(box);
+    box.addEventListener('submit', async e => {
+      e.preventDefault();
+      const err = $('#tcerr'); err.textContent = '';
+      const code = ($('#tc').value.toUpperCase().match(/[A-Z0-9]{6,10}/) || [''])[0];
+      if(!code){ err.textContent = 'Please type the code from your tag.'; return; }
+      const btn = box.querySelector('button'); btn.disabled = true; btn.textContent = 'Checking…';
+      try{
+        const r = await fetch(db.url.replace(/\/$/,'') + '/rest/v1/rpc/get_tag', {method:'POST',
+          headers:Object.assign({'apikey':db.key,'Content-Type':'application/json'}, db.key.startsWith('sb_') ? {} : {'Authorization':'Bearer '+db.key}),
+          body: JSON.stringify({p_code: code})});
+        const rows = r.ok ? await r.json() : null;
+        if(rows === null) throw 0;
+        if(Array.isArray(rows) && rows.length){ err.textContent = 'This tag is already activated. If it\'s yours and you need to change it, message us on Instagram @tapback.eg.'; }
+        else { location.hash = '#code=' + code; location.reload(); return; }
+      }catch(_){ err.textContent = 'We couldn\'t reach TapBack right now. Check your internet and try again.'; }
+      btn.disabled = false; btn.textContent = 'Continue';
+    });
+  }
+}
+</script>
 </body>
 </html>
