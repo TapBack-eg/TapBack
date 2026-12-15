@@ -6,7 +6,7 @@
 {
   // Rescue tag links whose "#" was turned into "%23" or "?" by a phone or app.
   const raw = decodeURIComponent(location.pathname + location.search + location.hash);
-  const m = raw.match(/t\.html[#?/=c]*([A-Za-z0-9]{6,10})\b/) || raw.match(/[#?]([A-Z0-9]{7})$/);
+  const m = raw.match(/t\.html[#?/=c]*([A-Za-z0-9]{6,10})\b/) || raw.match(/[#?]([A-Z0-9]{7})$/) || raw.match(/\/TapBack\/([A-Za-z0-9]{7})\/?$/i);
   if(m){ location.replace('/TapBack/t.html#' + m[1].toUpperCase()); }
   else { document.getElementById('m').innerHTML = 'Page not found. <a href="/TapBack/">Go to TapBack</a>'; }
 }
