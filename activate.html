@@ -155,13 +155,14 @@ $('#again').addEventListener('click', () => { $('#f').reset(); $('#result').styl
 <script>
 {
   const m = location.hash.match(/^#code=([A-Za-z0-9]{6,10})/);
-  if(m){
-    const code = m[1].toUpperCase(), db = window.TAPBACK_DB || {}, $ = s => document.querySelector(s);
+  const auto = !m;  // no code in the link: the database gives this person the next free tag number
+  {
+    const code = m ? m[1].toUpperCase() : '', db = window.TAPBACK_DB || {}, $ = s => document.querySelector(s);
     document.title = 'Activate your TapBack tag';
-    $('.hero h1').textContent = 'Activate your new tag';
-    $('.hero p').textContent = 'Tag ' + code + ' — enter your details once. From now on, anyone who taps this tag can return your item to you.';
+    $('.hero h1').textContent = auto ? 'Register your TapBack tag' : 'Activate your new tag';
+    $('.hero p').textContent = auto ? 'Add your details once. You\'ll get your tag number straight away, and your tag works the moment you pick it up.' : 'Tag ' + code + ' — enter your details once. From now on, anyone who taps this tag can return your item to you.';
     $('#f h2').lastChild.textContent = 'Your details';
-    $('#f button[type=submit]').textContent = 'Activate my tag';
+    $('#f button[type=submit]').textContent = auto ? 'Register' : 'Activate my tag';
     const ft = document.querySelector('footer'); if(ft) ft.textContent = 'TapBack · Tap it. Get it back. · Your details are only shown to someone who taps your tag.';
     const done = document.createElement('section'); done.className='card'; done.id='done'; done.style.display='none';
     done.innerHTML = '<h2><span class="step">✓</span>Your tag is active!</h2><p>That\'s it. If you ever lose this item, whoever finds it just taps the tag and can message you straight away.</p><div class="how"><b>Try it now:</b> lock and wake any phone, then hold it to your tag.</div><a class="btn line" id="dprev" target="_blank" rel="noopener">👀 See what a finder will see</a><a class="btn peach" href="index.html">Back to TapBack</a>';
@@ -178,11 +179,23 @@ $('#again').addEventListener('click', () => { $('#f').reset(); $('#result').styl
       if(!db.url || db.url.startsWith('PASTE')){ $('#err').textContent = 'TapBack is still being set up. Please try again soon.'; return; }
       const btn = $('#f button[type=submit]'); btn.disabled = true; btn.textContent = 'Activating…';
       try{
-        const r = await fetch(db.url.replace(/\/$/,'') + '/rest/v1/rpc/claim_tag', {
+        const args = {p_name:n, p_item:item, p_message:msgv, p_contact_type:c, p_contact:v, p_reward: $('#r').checked};
+        if(!auto) args.p_code = code;
+        const r = await fetch(db.url.replace(/\/$/,'') + '/rest/v1/rpc/' + (auto ? 'claim_next_tag' : 'claim_tag'), {
           method:'POST', headers:Object.assign({'apikey':db.key,'Content-Type':'application/json'}, db.key.startsWith('sb_') ? {} : {'Authorization':'Bearer '+db.key}),
-          body: JSON.stringify({p_code:code, p_name:n, p_item:item, p_message:msgv, p_contact_type:c, p_contact:v, p_reward: $('#r').checked})
+          body: JSON.stringify(args)
         });
-        const res = await r.json();
+        if(!r.ok) throw r.status;
+        let res = await r.json();
+        if(auto){
+          const row = Array.isArray(res) ? res[0] : null;
+          if(!row){ $('#err').textContent = 'All our tags are taken right now. Message us on Instagram @tapback.eg and we\'ll save you one.'; btn.disabled = false; btn.textContent = 'Register'; return; }
+          const no = String(row.tag_num).padStart(2, '0');
+          done.querySelector('h2').innerHTML = '<span class="step">✓</span>You\'re registered!';
+          done.querySelector('p').innerHTML = 'Your tag number is <b style="font:700 44px Lora;color:var(--plum);display:block;margin:6px 0">' + no + '</b>Collect tag <b>' + no + '</b> from the TapBack team. It already has your details, so it works the moment you get it.';
+          done.querySelector('.how').innerHTML = '<b>Screenshot this page</b> so you remember your number.';
+          res = 'ok';
+        }
         if(res === 'ok'){
           const o = {n, i:item, c, v}; if(msgv) o.m = msgv; if($('#r').checked) o.r = 1;
           const bytes = new TextEncoder().encode(JSON.stringify(o)); let s=''; bytes.forEach(b => s += String.fromCharCode(b));
@@ -194,46 +207,11 @@ $('#again').addEventListener('click', () => { $('#f').reset(); $('#result').styl
           $('#err').textContent = 'Something went wrong. Please try again.';
         }
       }catch(err){ $('#err').textContent = 'We couldn\'t reach TapBack. Check your internet and try again.'; }
-      btn.disabled = false; btn.textContent = 'Activate my tag';
+      btn.disabled = false; btn.textContent = auto ? 'Register' : 'Activate my tag';
     }, true);
   }
 }
 </script>
 
-<script>
-{
-  // No tag code in the link: ask for the code printed with the tag, then open that tag's activation form.
-  if(!/^#code=/.test(location.hash)){
-    const $ = s => document.querySelector(s), db = window.TAPBACK_DB || {};
-    document.querySelectorAll('main > *').forEach(el => el.style.display = 'none');
-    $('.hero h1').textContent = 'Activate your tag';
-    $('.hero p').textContent = 'Type the code that came with your TapBack tag. Then add your details once, and your tag is ready.';
-    const box = document.createElement('form'); box.className = 'card'; box.id = 'codebox'; box.noValidate = true;
-    box.innerHTML = '<h2><span class="step">1</span>Your tag code</h2>'
-      + '<label>Tag code <span class="hint">7 letters and numbers, e.g. BGA958K. You\'ll find it on your tag card or packaging.</span>'
-      + '<input id="tc" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="e.g. BGA958K" style="text-transform:uppercase;letter-spacing:3px;font-weight:700"></label>'
-      + '<button class="btn peach" type="submit">Continue</button><p id="tcerr" role="alert" style="color:var(--terra);font-weight:600;margin:10px 0 0"></p>'
-      + '<div class="how"><b>Got your tag in hand?</b> You can also just tap it with your phone. It opens this form with the code already filled in.</div>';
-    $('main').prepend(box);
-    box.addEventListener('submit', async e => {
-      e.preventDefault();
-      const err = $('#tcerr'); err.textContent = '';
-      const code = ($('#tc').value.toUpperCase().match(/[A-Z0-9]{6,10}/) || [''])[0];
-      if(!code){ err.textContent = 'Please type the code from your tag.'; return; }
-      const btn = box.querySelector('button'); btn.disabled = true; btn.textContent = 'Checking…';
-      try{
-        const r = await fetch(db.url.replace(/\/$/,'') + '/rest/v1/rpc/get_tag', {method:'POST',
-          headers:Object.assign({'apikey':db.key,'Content-Type':'application/json'}, db.key.startsWith('sb_') ? {} : {'Authorization':'Bearer '+db.key}),
-          body: JSON.stringify({p_code: code})});
-        const rows = r.ok ? await r.json() : null;
-        if(rows === null) throw 0;
-        if(Array.isArray(rows) && rows.length){ err.textContent = 'This tag is already activated. If it\'s yours and you need to change it, message us on Instagram @tapback.eg.'; }
-        else { location.hash = '#code=' + code; location.reload(); return; }
-      }catch(_){ err.textContent = 'We couldn\'t reach TapBack right now. Check your internet and try again.'; }
-      btn.disabled = false; btn.textContent = 'Continue';
-    });
-  }
-}
-</script>
 </body>
 </html>
