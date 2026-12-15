@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="icon.png">
+<meta property="og:title" content="TapBack — Tap it. Get it back.">
+<meta property="og:description" content="Smart tags that bring lost keys, IDs and bags home. One tap, no app, no phone numbers shown.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TapBack — You found something</title>
+<meta name="claude:search" content="A mobile prototype of an NFC lost-item return page. A finder who taps a tag sees the owner's message and can privately message them, pick a drop point or share a location, and chat with a return assistant. An owner dashboard tab lets the owner edit the message and settings. Navy and mint mobile app mock-up.">
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#3E2240;--mint:#FF9F7A;--sky:#53304F;--amber:#FF9F7A;--bg:#FDF1EC;--ink:#2E1A2E;--mute:#6E5A6C}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'DM Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;display:flex;justify-content:center}
+.app{width:100%;max-width:440px;min-height:100vh;background:#fff;box-shadow:0 0 40px rgba(62,34,64,.08);position:relative;overflow:hidden}
+header{background:var(--navy);color:#fff;padding:18px 20px 70px;position:relative}
+.brand{display:flex;align-items:center;gap:10px;font-family:Lora;font-weight:700;font-size:20px}
+.brand b{color:var(--mint);font-weight:700}
+.brand svg{width:40px;height:29px}
+.brand{font-family:Lora,Georgia,serif}
+.tabs{display:flex;gap:6px;margin-top:16px;background:rgba(255,255,255,.08);padding:4px;border-radius:12px}
+.tabs button{flex:1;border:0;background:none;color:#D9C3D6;font:600 13px Lora;padding:9px;border-radius:9px;cursor:pointer}
+.tabs button.on{background:var(--mint);color:var(--navy)}
+.card{margin:-52px 16px 0;background:#fff;border-radius:22px;box-shadow:0 12px 30px rgba(62,34,64,.12);padding:22px;position:relative}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#FCE9E2;color:#C8503A;font:600 12px Lora;padding:5px 10px;border-radius:99px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--mint);box-shadow:0 0 0 4px rgba(201,162,74,.3);animation:p 1.6s infinite}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@keyframes p{50%{box-shadow:0 0 0 7px rgba(201,162,74,0)}}
+h1{font-family:Lora;font-size:24px;line-height:1.2;margin:12px 0 6px}
+p.lead{color:var(--mute);font-size:15px;line-height:1.5}
+.msg{margin-top:16px;background:var(--bg);border-left:4px solid var(--sky);padding:12px 14px;border-radius:10px;font-size:14px;line-height:1.5}
+.btns{display:grid;gap:10px;margin-top:18px}
+.btn{display:flex;align-items:center;gap:12px;border:0;width:100%;text-align:left;padding:14px 16px;border-radius:14px;font:600 15px Lora;cursor:pointer;transition:transform .1s}
+.btn:active{transform:scale(.98)}
+.btn small{display:block;font:400 12px 'DM Sans';opacity:.8}
+.b1{background:var(--mint);color:var(--ink)}
+.b2{background:var(--navy);color:#fff}
+.b3{background:#fff;color:var(--navy);border:1.5px solid #EADCE6}
+.ico{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:rgba(255,255,255,.35);font-size:18px;flex:none}
+.b3 .ico{background:var(--bg)}
+.privacy{display:flex;gap:10px;align-items:flex-start;margin:18px 16px 0;padding:14px;border-radius:14px;background:#FDF0EA;font-size:13px;line-height:1.45;color:#5E2A3A}
+section{display:none}section.on{display:block}
+.chat{margin:18px 16px 24px;border:1.5px solid #F1E6EE;border-radius:18px;overflow:hidden}
+.chat .top{background:var(--bg);padding:12px 14px;font:600 14px Lora;display:flex;gap:8px;align-items:center}
+.chat .top span{font:500 11px 'DM Sans';color:#fff;background:var(--sky);padding:2px 8px;border-radius:99px}
+.log{padding:12px;display:flex;flex-direction:column;gap:8px;max-height:260px;overflow:auto;font-size:14px}
+.bot,.me{padding:9px 12px;border-radius:14px;max-width:85%;line-height:1.4}
+.bot{background:var(--bg);align-self:flex-start;border-bottom-left-radius:4px}
+.me{background:var(--navy);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;padding:0 12px 12px}
+.chips button{border:1.5px solid #EADCE6;background:#fff;border-radius:99px;padding:6px 10px;font:500 12px 'DM Sans';cursor:pointer;color:var(--navy)}
+.ask{display:flex;border-top:1.5px solid #F1E6EE}
+.ask input{flex:1;border:0;padding:12px;font:15px 'DM Sans';outline:none}
+.ask button{border:0;background:var(--mint);color:var(--navy);font:600 14px Lora;padding:0 16px;cursor:pointer}
+label{display:block;font:600 13px Lora;margin:14px 0 6px}
+input.f,textarea.f,select.f{width:100%;border:1.5px solid #EADCE6;border-radius:12px;padding:11px 12px;font:15px 'DM Sans';color:var(--ink);background:#fff}
+textarea.f{min-height:70px;resize:vertical}
+.row{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #F4ECF2;font-size:14px}
+.sw{width:44px;height:26px;border-radius:99px;background:#EADCE6;position:relative;cursor:pointer;border:0;flex:none}
+.sw::after{content:"";position:absolute;width:20px;height:20px;border-radius:50%;background:#fff;top:3px;left:3px;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.2)}
+.sw.on{background:var(--mint)}.sw.on::after{left:21px}
+.tagrow{display:flex;gap:10px;margin-top:6px}
+.tg{flex:1;border:1.5px solid #EADCE6;border-radius:14px;padding:10px;text-align:center;font:600 12px Lora;cursor:pointer;background:#fff}
+.tg.on{border-color:var(--mint);background:#FCE9E2}
+.tg div{font-size:22px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:16px}
+.stat{background:var(--bg);border-radius:14px;padding:12px;text-align:center}
+.stat b{display:block;font:700 22px Lora;color:var(--navy)}
+.stat span{font-size:11px;color:var(--mute)}
+.ev{font-size:13px;color:var(--mute);padding:8px 0;border-bottom:1px dashed #F1E6EE}
+.ev b{color:var(--ink)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--navy);color:#fff;padding:12px 18px;border-radius:14px;font:500 14px 'DM Sans';transition:.35s;z-index:9;max-width:92%;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.toast.show{transform:translate(-50%,0)}
+.modal{position:fixed;inset:0;background:rgba(62,34,64,.55);display:none;align-items:flex-end;justify-content:center;z-index:8}
+.modal.show{display:flex}
+.sheet{background:#fff;width:100%;max-width:440px;border-radius:24px 24px 0 0;padding:22px}
+.sheet h3{font-family:Lora;font-size:18px;margin-bottom:6px}
+.foot{text-align:center;color:var(--mute);font-size:12px;padding:10px 0 26px}
+.save{margin-top:16px}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+  <div class="brand">
+    <svg class="mark" viewBox="0 0 170 120" xmlns="http://www.w3.org/2000/svg"><path d="M40 10 H152 Q164 10 164 22 V98 Q164 110 152 110 H40 L8 74 Q4 60 8 46 Z" fill="#FF9F7A"/><circle cx="34" cy="60" r="9" fill="#3E2240"/><path d="M126 82 C150 52 128 26 100 32 C82 36 72 50 74 66" fill="none" stroke="#3E2240" stroke-width="13" stroke-linecap="round"/><path d="M58 56 L74 74 L90 56" fill="none" stroke="#3E2240" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <span>Tap<b>Back</b></span>
+  </div>
+  <div class="tabs">
+    <button class="on" data-t="finder">I found an item</button>
+    <button data-t="owner">Owner dashboard</button>
+  </div>
+</header>
+
+<section id="finder" class="on">
+  <div class="card">
+    <span class="pill"><i></i>Tag TB-0427 · active</span>
+    <h1 id="fTitle">You found Nour's keys 🔑</h1>
+    <p class="lead">Thank you for tapping! The owner gets notified the moment you choose an option below — your number stays private too.</p>
+    <div class="msg" id="fMsg">"These are my dorm + car keys. I'm usually around Building D or the main cafeteria. Thank you so much! 🙏"</div>
+    <div class="btns">
+      <button class="btn b1" onclick="openSheet('msg')"><span class="ico">💬</span><span>Message the owner<small>Private relay — no phone numbers shared</small></span></button>
+      <button class="btn b2" onclick="openSheet('drop')"><span class="ico">📍</span><span>Drop at a TapBack point<small>NGU Lost &amp; Found · Building D desk</small></span></button>
+      <button class="btn b3" onclick="where()"><span class="ico">🗺️</span><span>Tell the owner where it is<small>Share the spot you found it</small></span></button>
+    </div>
+  </div>
+  <div class="privacy"><span>🔒</span><span>TapBack never shows the owner's phone number, address or student ID on this page. The owner chose what you see.</span></div>
+  <div class="chat">
+    <div class="top">Return Assistant <span>AI</span></div>
+    <div class="log" id="log"><div class="bot">Hi! I can help you return this item in under a minute. What would you like to do?</div></div>
+    <div class="chips" id="chips">
+      <button>Where is the drop point?</button><button>Will I get my number shared?</button><button>Is there a reward?</button><button>How does TapBack work?</button>
+    </div>
+    <form class="ask" id="ask"><input id="q" placeholder="Ask a question…" autocomplete="off"><button>Send</button></form>
+  </div>
+  <div class="foot"><a href="index.html" style="color:var(--navy);font-weight:700">Get your own TapBack tag →</a><br>Single tag 149 EGP · Campus 3-Pack 349 EGP<br>Demo page · TapBack, New Giza University</div>
+</section>
+
+<section id="owner">
+  <div class="card">
+    <span class="pill"><i></i>3 tags protected</span>
+    <h1>Hi Nour 👋</h1>
+    <p class="lead">Edit what a finder sees. Changes go live instantly — no need to touch the tag.</p>
+    <label>Which tag?</label>
+    <div class="tagrow" id="tags">
+      <div class="tg on" data-i="keys"><div>🔑</div>Keys</div>
+      <div class="tg" data-i="ID card"><div>🪪</div>Student ID</div>
+      <div class="tg" data-i="backpack"><div>🎒</div>Backpack</div>
+    </div>
+    <label for="nm">Name shown to finder</label>
+    <input class="f" id="nm" value="Nour">
+    <label for="mm">Message to the finder</label>
+    <textarea class="f" id="mm">These are my dorm + car keys. I'm usually around Building D or the main cafeteria. Thank you so much! 🙏</textarea>
+    <div class="row"><span>Lost mode (alert me on every scan)</span><button class="sw on" aria-label="Lost mode"></button></div>
+    <div class="row"><span>Offer a thank-you reward</span><button class="sw" aria-label="Reward"></button></div>
+    <div class="row"><span>Show TapBack drop point</span><button class="sw on" aria-label="Drop point"></button></div>
+    <button class="btn b1 save" onclick="save()"><span class="ico">✓</span><span>Save &amp; preview finder page</span></button>
+    <div class="stats"><div class="stat"><b>3</b><span>tags</span></div><div class="stat"><b id="sc">2</b><span>scans this month</span></div><div class="stat"><b>1</b><span>item returned</span></div></div>
+    <label>Recent activity</label>
+    <div id="evs">
+      <div class="ev"><b>Backpack</b> scanned · Main cafeteria · 12 Dec, 14:05 → returned ✓</div>
+      <div class="ev"><b>Keys</b> scanned · Building D · 3 Dec, 10:41 → test scan</div>
+    </div>
+  </div>
+  <div class="foot">Prototype demo · BME 1 · New Giza University</div>
+</section>
+
+<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
+<div class="toast" id="toast"></div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+let item='keys';
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));scrollTo(0,0)});
+document.querySelectorAll('.sw').forEach(s=>s.onclick=()=>s.classList.toggle('on'));
+document.querySelectorAll('.tg').forEach(t=>t.onclick=()=>{document.querySelectorAll('.tg').forEach(x=>x.classList.toggle('on',x===t));item=t.dataset.i});
+function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('show');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('show'),3200)}
+function close(){$('#modal').classList.remove('show')}
+$('#modal').onclick=e=>{if(e.target.id==='modal')close()};
+function openSheet(k){
+  const s=$('#sheet');
+  if(k==='msg'){s.innerHTML=`<h3>Message the owner</h3><p class="lead">Sent through TapBack's private relay.</p><textarea class="f" id="rm" style="margin-top:12px">Hi! I found your ${item} near the cafeteria. I'll be at the Building D entrance until 3pm.</textarea><button class="btn b1 save" id="snd"><span class="ico">➤</span><span>Send message</span></button>`;
+    $('#snd').onclick=()=>{close();toast('✓ Sent! The owner was notified — thank you for being awesome.');bot('Your message was delivered privately. The owner usually replies within minutes.')}}
+  else{s.innerHTML=`<h3>TapBack drop point</h3><p class="lead">NGU Lost &amp; Found desk — Building D, ground floor.<br>Open Sun–Thu, 9:00–17:00.</p><button class="btn b2 save" id="dr"><span class="ico">✓</span><span>I'll drop it there</span></button>`;
+    $('#dr').onclick=()=>{close();toast('✓ Owner notified: item is heading to Building D.')}}
+  $('#modal').classList.add('show');
+}
+function where(){
+  const s=$('#sheet');
+  s.innerHTML=`<h3>Where is the item?</h3><p class="lead">The owner sees exactly what you type.</p><input class="f" id="sp" style="margin-top:12px" placeholder="e.g. Library, 2nd floor, front desk"><button class="btn b1 save" id="ss"><span class="ico">📍</span><span>Send location</span></button>`;
+  $('#modal').classList.add('show');
+  $('#ss').onclick=()=>{const spot=$('#sp').value.trim();if(!spot)return;close();toast('📍 Location sent: '+spot);bot('Thanks! I told the owner the item is at: '+spot+'.')};
+}
+function save(){
+  const n=$('#nm').value.trim()||'the owner',m=$('#mm').value.trim();
+  const e={keys:'🔑','ID card':'🪪',backpack:'🎒'}[item];
+  $('#fTitle').textContent=`You found ${n}'s ${item} ${e}`;
+  $('#fMsg').textContent=`"${m}"`;
+  document.querySelector('[data-t=finder]').click();
+  toast('✓ Saved — this is what a finder now sees.');
+}
+const log=$('#log');
+function add(c,t){const d=document.createElement('div');d.className=c;d.textContent=t;log.appendChild(d);log.scrollTop=log.scrollHeight}
+function bot(t){setTimeout(()=>add('bot',t),450)}
+const kb=[
+ [/drop|where|point|desk|building/i,'The TapBack drop point is the NGU Lost & Found desk in Building D (ground floor), Sun–Thu 9:00–17:00. The owner is alerted as soon as you choose it.'],
+ [/number|privacy|private|share|data|safe/i,'No — neither of you sees the other\'s number. Messages go through TapBack\'s private relay, so both of you stay anonymous.'],
+ [/reward|thank|gift|pay/i,'Some owners turn on a thank-you reward (like a free coffee voucher). This owner can arrange it once the item is back.'],
+ [/how|work|nfc|tag|app/i,'TapBack tags have a tiny battery-free NFC chip. Your phone read it and opened this page — no app needed. Owners edit their page anytime.'],
+ [/buy|price|get|cost|own/i,'A single TapBack tag is 149 EGP and the Campus 3-Pack is 349 EGP — available at our Building D booth or on tapback-eg.netlify.app.'],
+ [/hi|hello|hey|salam/i,'Hello! Thanks for helping. Want to message the owner or drop the item at Building D?']
+];
+function answer(q){add('me',q);const m=kb.find(([r])=>r.test(q));bot(m?m[1]:'Good question! The quickest options are "Message the owner" or dropping it at Building D. Anything else I can help with?')}
+$('#chips').onclick=e=>{if(e.target.tagName==='BUTTON')answer(e.target.textContent)};
+$('#ask').onsubmit=e=>{e.preventDefault();const q=$('#q').value.trim();if(q){answer(q);$('#q').value=''}};
+</script>
+</body>
+</html>
