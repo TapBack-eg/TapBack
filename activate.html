@@ -83,25 +83,21 @@ footer{text-align:center;color:var(--mute);font-size:13px;padding:10px 0 30px}
 </form>
 
 <section class="card" id="result" aria-live="polite">
-  <h2><span class="step">2</span>Put it on your sticker</h2>
-  <p>This is your personal TapBack link. Whoever taps your sticker will see your details.</p>
-  <div class="linkbox" id="link"></div>
-  <button class="btn plum" type="button" id="write">📲 Write it to my sticker now</button>
+  <h2><span class="step">2</span>Your tag is ready to set up</h2>
+  <p>We've created your personal TapBack link. Now let's put it on your tag.</p>
+  <button class="btn plum" type="button" id="write">📲 Set up my tag now</button>
   <div class="status" id="status"></div>
-  <div class="how" id="howAndroid"><b>Android (Chrome):</b> press the button above, then hold the sticker flat against the back of your phone, near the camera, until it says "Done".</div>
-  <div class="how"><b>iPhone, or if the button doesn't work:</b>
-    <ol><li>Install the free app <b>NFC Tools</b> (by wakdev) from the App Store or Google Play.</li>
-    <li>Tap <b>Copy link</b> below.</li>
-    <li>In NFC Tools: <b>Write</b> → <b>Add a record</b> → <b>URL / URI</b> → paste → <b>OK</b>.</li>
-    <li>Tap <b>Write</b>, then hold the top of your iPhone on the sticker until it confirms.</li></ol></div>
-  <button class="btn line" type="button" id="copy">Copy link</button>
-  <a class="btn line" id="preview" target="_blank" rel="noopener">👀 Preview what a finder sees</a>
-  <h2 style="margin-top:22px"><span class="step">3</span>Backup QR code</h2>
-  <p class="hint" style="font-size:14px">Print this small and stick it on the back of your tag, for phones without NFC.</p>
+  <div class="how" id="howAndroid"><b>How:</b> press the button above, then hold your TapBack tag flat against the back of your phone, near the camera, until it says "Done". If nothing happens, switch on NFC in your phone's settings and try again.</div>
+  <div class="how" id="howTeam"><b>Prefer we do it for you?</b> Send your details to the TapBack team. We'll set up your tag at our Building D booth, or within 24 hours if you ordered online.</div>
+  <button class="btn peach" type="button" id="send">Send to TapBack</button>
+  <div class="status" id="sendStatus"></div>
+  <a class="btn line" id="preview" target="_blank" rel="noopener">👀 Preview what a finder will see</a>
+  <h2 style="margin-top:22px"><span class="step">3</span>Your backup QR code</h2>
+  <p class="hint" style="font-size:14px">For phones that can't tap tags. Screenshot it, and we can print it on a mini sticker for the back of your tag.</p>
   <div id="qr"></div>
-  <button class="btn line" type="button" id="again">Make another tag</button>
+  <button class="btn line" type="button" id="again">Set up another tag</button>
 </section>
-<footer>TapBack · Tap it. Get it back. · Your details live only inside your tag's link — TapBack doesn't store them.</footer>
+<footer>TapBack · Tap it. Get it back. · Your details are saved only on your own tag.</footer>
 </main>
 <script>
 {
@@ -133,22 +129,24 @@ $('#f').addEventListener('submit', e => {
   link = BASE + '#t=' + enc(o);
   const size = new TextEncoder().encode(link).length;
   if(size > 480){ $('#err').textContent = 'Your message is a bit long for the sticker. Please shorten it.'; return; }
-  $('#link').textContent = link; $('#preview').href = link;
+  $('#preview').href = link;
   $('#qr').innerHTML = ''; try{ new QRCode($('#qr'), {text: link, width: 180, height: 180, colorDark: '#2E1A2E', colorLight: '#ffffff'}); }catch(err){ $('#qr').textContent = 'QR code unavailable offline.'; }
   $('#status').textContent = '';
   $('#result').style.display = 'block'; $('#result').scrollIntoView({behavior:'smooth', block:'start'});
 });
-if(!('NDEFReader' in window)){ $('#write').style.display = 'none'; $('#howAndroid').style.display = 'none'; }
+if(!('NDEFReader' in window)){ $('#write').style.display = 'none'; $('#howAndroid').style.display = 'none'; $('#howTeam').firstElementChild.textContent = 'Last step: '; }
 $('#write').addEventListener('click', async () => {
   try{
-    $('#status').textContent = 'Hold your sticker against the back of your phone now…';
+    $('#status').textContent = 'Hold your tag against the back of your phone now…';
     const w = new NDEFReader(); await w.write({records: [{recordType: 'url', data: link}]});
-    $('#status').textContent = '✓ Done! Your sticker is ready. Test it on a friend\'s phone.';
-  }catch(err){ $('#status').textContent = 'That didn\'t work (' + err.name + '). Make sure NFC is on in Settings, then try again, or use NFC Tools below.'; }
+    $('#status').textContent = '✓ Done! Your tag is ready. Try it on a friend\'s phone.';
+  }catch(err){ $('#status').textContent = 'That didn\'t work. Switch on NFC in your phone settings and try again, or tap "Send to TapBack" and we\'ll do it for you.'; }
 });
-$('#copy').addEventListener('click', async () => {
-  try{ await navigator.clipboard.writeText(link); $('#copy').textContent = 'Copied ✓'; }
-  catch(err){ $('#copy').textContent = 'Press and hold the link above to copy it'; }
+$('#send').addEventListener('click', async () => {
+  const msg = 'Hi TapBack! Please set up my tag 🙏\nName: ' + $('#n').value.trim() + '\nMy tag link: ' + link;
+  try{ await navigator.clipboard.writeText(msg); $('#sendStatus').textContent = '✓ Copied! Paste it in our Instagram chat, which is opening now.'; }
+  catch(err){ $('#sendStatus').textContent = 'Opening our Instagram chat. Show this page at our booth if you prefer.'; }
+  setTimeout(() => { window.location.href = 'https://ig.me/m/tapback.eg'; }, 900);
 });
 $('#again').addEventListener('click', () => { $('#f').reset(); $('#result').style.display='none'; window.scrollTo(0,0); });
 }
