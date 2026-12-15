@@ -179,7 +179,7 @@ $('#again').addEventListener('click', () => { $('#f').reset(); $('#result').styl
       const btn = $('#f button[type=submit]'); btn.disabled = true; btn.textContent = 'Activating…';
       try{
         const r = await fetch(db.url.replace(/\/$/,'') + '/rest/v1/rpc/claim_tag', {
-          method:'POST', headers:{'apikey':db.key,'Authorization':'Bearer '+db.key,'Content-Type':'application/json'},
+          method:'POST', headers:Object.assign({'apikey':db.key,'Content-Type':'application/json'}, db.key.startsWith('sb_') ? {} : {'Authorization':'Bearer '+db.key}),
           body: JSON.stringify({p_code:code, p_name:n, p_item:item, p_message:msgv, p_contact_type:c, p_contact:v, p_reward: $('#r').checked})
         });
         const res = await r.json();

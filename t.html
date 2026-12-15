@@ -35,7 +35,7 @@ a{color:#FF9F7A}
   else {
     fetch(db.url.replace(/\/$/,'') + '/rest/v1/rpc/get_tag', {
       method:'POST',
-      headers:{'apikey':db.key,'Authorization':'Bearer '+db.key,'Content-Type':'application/json'},
+      headers:Object.assign({'apikey':db.key,'Content-Type':'application/json'}, db.key.startsWith('sb_') ? {} : {'Authorization':'Bearer '+db.key}),
       body: JSON.stringify({p_code: code})
     }).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(rows => {
       const row = Array.isArray(rows) ? rows[0] : null;
