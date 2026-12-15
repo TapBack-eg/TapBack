@@ -23,7 +23,8 @@ a{color:#FF9F7A}
 <script>
 {
   const msg = t => { document.getElementById('msg').innerHTML = t; document.getElementById('dot').style.display='none'; };
-  const code = (location.hash.replace('#','').match(/[A-Za-z0-9]{6,10}/)||[''])[0].toUpperCase();
+  const src = decodeURIComponent(location.hash || location.search || '');
+  const code = (src.replace(/^[#?]/,'').replace(/^c=/,'').match(/[A-Za-z0-9]{6,10}/)||[''])[0].toUpperCase();
   const db = window.TAPBACK_DB || {};
   function enc(o){
     const bytes = new TextEncoder().encode(JSON.stringify(o)); let s='';
