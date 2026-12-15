@@ -29,6 +29,7 @@ h2{font-size:clamp(32px,4.4vw,48px);margin-bottom:14px}
 section{padding:88px 0}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
+<script src="config.js"></script>
 </head>
 <body>
 <script>if(location.hash==="#found")location.replace("found.html");</script>
@@ -45,7 +46,7 @@ nav .btn{padding:10px 18px;min-height:42px;font-size:15px}
 </style>
 <nav><div class="wrap">
   <a class="logo" href="#top" aria-label="TapBack home"><svg class="mark" viewBox="0 0 170 120" xmlns="http://www.w3.org/2000/svg"><path d="M40 10 H152 Q164 10 164 22 V98 Q164 110 152 110 H40 L8 74 Q4 60 8 46 Z" fill="#FF9F7A"/><circle cx="34" cy="60" r="9" fill="#3E2240"/><path d="M126 82 C150 52 128 26 100 32 C82 36 72 50 74 66" fill="none" stroke="#3E2240" stroke-width="13" stroke-linecap="round"/><path d="M58 56 L74 74 L90 56" fill="none" stroke="#3E2240" stroke-width="13" stroke-linecap="round" stroke-linejoin="round"/></svg><span style="font-family:Lora,Georgia,serif;font-weight:700;color:#3E2240">Tap<span style="color:#C8503A">Back</span></span></a>
-  <ul><li><a href="#colours">Colours</a></li><li><a href="#how">How it works</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#clubs">Clubs</a></li><li><a href="#faq">FAQ</a></li><li><a href="#team">Team</a></li><li><a href="activate.html?v=4">Activate tag</a></li></ul>
+  <ul><li><a href="#colours">Colours</a></li><li><a href="#how">How it works</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#clubs">Clubs</a></li><li><a href="#faq">FAQ</a></li><li><a href="#team">Team</a></li><li><a href="activate.html?v=7">Activate tag</a></li></ul>
   <a class="btn gold" href="#order">Order now</a>
 </div></nav>
 
@@ -217,7 +218,7 @@ nav .btn{padding:10px 18px;min-height:42px;font-size:15px}
     <div class="step"><div class="n"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></div><h3>2. They reach you privately</h3><p>They message you through our relay, drop the item at the Building D desk, or tell you exactly where it is.</p></div>
     <div class="step"><div class="n"><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-5h4v5"/></svg></div><h3>3. It comes home</h3><p>You get an alert instantly. Nobody sees a phone number, and you can offer a thank-you reward if you like.</p></div>
   </div>
-  <p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn gold" href="activate.html?v=4">Already have a tag? Activate it</a><a class="btn line" href="found.html">Try the finder page yourself</a></p>
+  <p style="margin-top:28px;display:flex;flex-wrap:wrap;gap:12px"><a class="btn gold" href="activate.html?v=7">Already have a tag? Activate it</a><a class="btn line" href="found.html">Try the finder page yourself</a></p>
 </div></section>
 
 <style>
@@ -363,7 +364,7 @@ textarea{min-height:90px;resize:vertical}
   <div>
     <div class="eyebrow" style="color:var(--gold)">Order</div>
     <h2>Get your tags this week</h2>
-    <p>Send us your order and we'll confirm by message. Pick up from our booth at New Giza University or get campus delivery.</p>
+    <p>Place your order here and you'll get an <b>order number</b>. Pay at our Building D booth or message us on Instagram to pay. Once we confirm, use your order number to register your tags.</p>
     <div class="cts"><div><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="3.5" width="17" height="17" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17" cy="7" r=".8"/></svg>@tapback.eg</div><div><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg>hello@tapback.eg</div><div><svg viewBox="0 0 24 24" class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Booth: NGU, Building D</div></div>
   </div>
   <form id="orderForm" novalidate>
@@ -371,8 +372,8 @@ textarea{min-height:90px;resize:vertical}
     <label>What would you like?<select name="product" id="f_product"><option>Campus 3-Pack — 349 EGP (299 launch offer)</option><option>Single Tag — 149 EGP</option><option>Club / event order — 119 EGP per tag</option></select></label>
     <div class="row2"><label>Quantity<input name="qty" id="f_qty" type="number" min="1" value="1"></label><label>Colour<select name="colour" id="f_colour"><option>Peach</option><option>Plum</option><option>Cream</option><option>Mixed</option></select></label></div>
     <label>Anything else?<textarea name="notes" id="f_notes" placeholder="Club name, delivery details, questions…"></textarea></label>
-    <button class="btn gold" type="submit" style="justify-content:center">Prepare my order</button>
-    <div class="thanks" id="thanks" role="status"><b>Almost done!</b> Copy your order and send it to us on Instagram, or show it at our Building D booth.<pre id="summary" style="white-space:pre-wrap;font:14px DM Sans;margin:10px 0;background:#fff;border-radius:10px;padding:10px"></pre><div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="btn gold" id="copyBtn">Copy order</button><a class="btn line" href="https://instagram.com/tapback.eg" target="_blank" rel="noopener">Open Instagram</a></div></div>
+    <button class="btn gold" type="submit" style="justify-content:center">Place my order</button>
+    <div class="thanks" id="thanks" role="status"><b>Order placed!</b> Your order number is:<div id="ono" style="font:700 34px Lora;color:var(--green);margin:6px 0 2px;letter-spacing:1px"></div><div id="opay" style="margin-bottom:6px"></div><pre id="summary" style="white-space:pre-wrap;font:14px DM Sans;margin:10px 0;background:#fff;border-radius:10px;padding:10px"></pre><div style="display:flex;flex-wrap:wrap;gap:10px"><button type="button" class="btn gold" id="copyBtn">Copy order</button><a class="btn line" href="https://instagram.com/tapback.eg" target="_blank" rel="noopener">Open Instagram</a></div></div>
   </form>
 </div></section>
 
@@ -396,15 +397,32 @@ footer .logo .mark{width:42px;height:30px}
 {
   const $=s=>document.querySelector(s);
   document.querySelectorAll('[data-colour]').forEach(b=>b.addEventListener('click',()=>{ $('#f_colour').value=b.dataset.colour; }));
-  $('#orderForm').addEventListener('submit',e=>{
+  const PRICE={single:149, pack:299, club:119};
+  $('#orderForm').addEventListener('submit',async e=>{
     e.preventDefault();
     if(!$('#f_name').value.trim()||!$('#f_contact').value.trim()){ $('#f_name').reportValidity(); $('#f_contact').reportValidity(); return; }
-    const t=`TapBack order
+    const prod=$('#f_product').value, qty=Math.max(1,Math.min(20,parseInt($('#f_qty').value)||1));
+    const kind=/3-Pack/.test(prod)?'pack':/Club/.test(prod)?'club':'single';
+    const tags=kind==='pack'?qty*3:qty, total=PRICE[kind]*qty;
+    const btn=$('#orderForm button[type=submit]'); btn.disabled=true; btn.textContent='Placing your order…';
+    let no='';
+    try{
+      const db=window.TAPBACK_DB||{};
+      const r=await fetch(db.url.replace(/\/$/,'')+'/rest/v1/rpc/place_order',{method:'POST',
+        headers:Object.assign({'apikey':db.key,'Content-Type':'application/json'},db.key.startsWith('sb_')?{}:{'Authorization':'Bearer '+db.key}),
+        body:JSON.stringify({p_name:$('#f_name').value.trim(),p_contact:$('#f_contact').value.trim(),p_product:prod,p_colour:$('#f_colour').value,p_notes:$('#f_notes').value.trim(),p_tags:tags,p_total:total})});
+      if(!r.ok) throw r.status; no=await r.json();
+    }catch(err){ btn.disabled=false; btn.textContent='Place my order'; alert('We couldn\'t place your order right now. Check your internet and try again, or message us on Instagram @tapback.eg.'); return; }
+    btn.textContent='Order placed ✓';
+    $('#ono').textContent=no;
+    $('#opay').innerHTML='Total: <b>'+total+' EGP</b> for '+tags+' tag'+(tags>1?'s':'')+'. Pay at our Building D booth, or send this order number to <b>@tapback.eg</b> on Instagram to pay. After we confirm payment, register each tag at <a href="activate.html?v=7">Activate tag</a> with this number.';
+    const t=`TapBack order ${no}
 Name: ${$('#f_name').value.trim()}
 Contact: ${$('#f_contact').value.trim()}
-Order: ${$('#f_product').value}
-Quantity: ${$('#f_qty').value}
-Colour: ${$('#f_colour').value}`+($('#f_notes').value.trim()?`
+Order: ${prod}
+Quantity: ${qty} (${tags} tag${tags>1?'s':''})
+Colour: ${$('#f_colour').value}
+Total: ${total} EGP`+($('#f_notes').value.trim()?`
 Notes: ${$('#f_notes').value.trim()}`:'');
     $('#summary').textContent=t; $('#thanks').style.display='block'; $('#thanks').scrollIntoView({block:'nearest'});
   });

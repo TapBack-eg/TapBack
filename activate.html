@@ -165,6 +165,12 @@ $('#again').addEventListener('click', () => { $('#f').reset(); $('#result').styl
     $('.hero p').textContent = auto ? 'Add your details once. You\'ll get your tag number straight away, and your tag works the moment you pick it up.' : 'Tag ' + code + ' — enter your details once. From now on, anyone who taps this tag can return your item to you.';
     $('#f h2').lastChild.textContent = 'Your details';
     $('#f button[type=submit]').textContent = auto ? 'Register' : 'Activate my tag';
+    if(auto){
+      const ol = document.createElement('label');
+      ol.innerHTML = 'Your order number <span class="hint">You got it when you ordered, e.g. TB-7K2QFA</span><input id="ord" maxlength="12" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="TB-" style="text-transform:uppercase;letter-spacing:2px;font-weight:700">';
+      $('#f h2').after(ol);
+      const pre = (new URLSearchParams(location.search)).get('order'); if(pre) ol.querySelector('input').value = pre;
+    }
     const ft = document.querySelector('footer'); if(ft) ft.textContent = 'TapBack · Tap it. Get it back. · Your details are only shown to someone who taps your tag.';
     const done = document.createElement('section'); done.className='card'; done.id='done'; done.style.display='none';
     done.innerHTML = '<h2><span class="step">✓</span>Your tag is active!</h2><p>That\'s it. If you ever lose this item, whoever finds it just taps the tag and can message you straight away.</p><div class="how"><b>Try it now:</b> lock and wake any phone, then hold it to your tag.</div><a class="btn line" id="dprev" target="_blank" rel="noopener">👀 See what a finder will see</a><a class="btn peach" href="index.html">Back to TapBack</a>';
@@ -183,6 +189,11 @@ $('#again').addEventListener('click', () => { $('#f').reset(); $('#result').styl
       try{
         const args = {p_name:n, p_item:item, p_message:msgv, p_contact_type:c, p_contact:v, p_reward: $('#r').checked};
         if(!auto) args.p_code = code;
+        else {
+          const o = ($('#ord').value || '').toUpperCase().replace(/\s/g, '');
+          if(!/^TB-?[A-Z0-9]{6}$/.test(o)){ $('#err').textContent = 'Please add your order number (it starts with TB-).'; btn.disabled = false; btn.textContent = 'Register'; return; }
+          args.p_order = o.startsWith('TB-') ? o : 'TB-' + o.slice(2);
+        }
         const r = await fetch(db.url.replace(/\/$/,'') + '/rest/v1/rpc/' + (auto ? 'claim_next_tag' : 'claim_tag'), {
           method:'POST', headers:Object.assign({'apikey':db.key,'Content-Type':'application/json'}, db.key.startsWith('sb_') ? {} : {'Authorization':'Bearer '+db.key}),
           body: JSON.stringify(args)
@@ -191,7 +202,11 @@ $('#again').addEventListener('click', () => { $('#f').reset(); $('#result').styl
         let res = await r.json();
         if(auto){
           const row = Array.isArray(res) ? res[0] : null;
-          if(!row){ $('#err').textContent = 'All our tags are taken right now. Message us on Instagram @tapback.eg and we\'ll save you one.'; btn.disabled = false; btn.textContent = 'Register'; return; }
+          const msgs = {no_order:'We couldn\'t find that order number. Check it and try again.',
+            unpaid:'This order isn\'t paid yet. Pay at our Building D booth or on Instagram @tapback.eg, then come back and register.',
+            used_up:'All the tags on this order are already registered. Order more on our website.',
+            none_left:'All our tags are taken right now. Message us on Instagram @tapback.eg and we\'ll save you one.'};
+          if(!row || row.status !== 'ok'){ $('#err').textContent = msgs[row && row.status] || 'Something went wrong. Please try again.'; btn.disabled = false; btn.textContent = 'Register'; return; }
           const no = String(row.tag_num).padStart(2, '0');
           done.querySelector('h2').innerHTML = '<span class="step">✓</span>You\'re registered!';
           done.querySelector('p').innerHTML = 'Your tag number is <b style="font:700 44px Lora;color:var(--plum);display:block;margin:6px 0">' + no + '</b>Collect tag <b>' + no + '</b> from the TapBack team. It already has your details, so it works the moment you get it.';
