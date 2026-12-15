@@ -120,6 +120,7 @@ function enc(o){
   return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
 $('#f').addEventListener('submit', e => {
+  if(window.TB_NEW) return;  // the database sign-up below handles this form now
   e.preventDefault(); $('#err').textContent = '';
   const n = $('#n').value.trim(), v = $('#v').value.trim(), c = $('#c').value;
   if(!n){ $('#err').textContent = 'Please add your first name.'; $('#n').focus(); return; }
@@ -155,6 +156,7 @@ $('#again').addEventListener('click', () => { $('#f').reset(); $('#result').styl
 <script>
 {
   const m = location.hash.match(/^#code=([A-Za-z0-9]{6,10})/);
+  window.TB_NEW = true; { const rs = document.getElementById('result'); if(rs) rs.remove(); }
   const auto = !m;  // no code in the link: the database gives this person the next free tag number
   {
     const code = m ? m[1].toUpperCase() : '', db = window.TAPBACK_DB || {}, $ = s => document.querySelector(s);
